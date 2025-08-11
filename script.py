@@ -19,3 +19,12 @@ for movie in movies:
 print("Unique genres:")
 for genre in sorted(unique_genres):
     print(genre)
+
+def autocomplete_genre(partial, genres):
+    """Return a list of genres that start with the given partial input (case-insensitive)."""
+    partial = partial.lower()
+    return [genre for genre in genres if genre.lower().startswith(partial)]
+
+user_input = input("Type the beginning of a genre: ")
+suggestions = autocomplete_genre(user_input, unique_genres)
+print("Suggestions:", suggestions)
