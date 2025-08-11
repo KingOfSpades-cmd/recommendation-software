@@ -1,3 +1,6 @@
+# Movie Recommendation Script
+# This is a simple movie recommendation program that lets you pick genres and get movie suggestions.
+# Made by an amateur coder for learning purposes :)
 import csv
 
 movies = []
@@ -12,6 +15,7 @@ with open('movie_metadata_genres.csv', encoding="utf-8") as csvfile:
 # for movie in movies:
 #     print(movie)
 
+# Collect unique genres from the dataset
 unique_genres = set()
 for movie in movies:
     unique_genres.update(movie['genres'])
@@ -25,10 +29,13 @@ def autocomplete_genre(partial, genres):
     partial = partial.lower()
     return [genre for genre in genres if genre.lower().startswith(partial)]
 
+
+# Let user try out the autocomplete feature (optional Can be removed)
 user_input = input("Type the beginning of a genre: ")
 suggestions = autocomplete_genre(user_input, unique_genres)
 print("Suggestions:", suggestions)
 
+# Let the user select genres for reccomendations
 selected_genres = []
 
 while True:
@@ -50,6 +57,8 @@ if not selected_genres:
     print("No genres selected.")
     exit()
 
+
+# Reccomend movies that match any of the selected genres
 reccomended = [
     movie for movie in movies if any(genre in movie['genres'] for genre in selected_genres)
 ]
@@ -59,3 +68,6 @@ for movie in reccomended:
     print(f"- {movie['title']}")
 if not reccomended:
     print("No movies found matching the selected genres.")
+
+# End of the script!!
+# Note: This script is a basic implementation and can be improved with better error handling, user interface, and data management.
